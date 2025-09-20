@@ -1,91 +1,64 @@
-// -------------------
 // Fonctions de manipulation de chaînes
-// -------------------
-
-// 1. Inverser une chaîne
 function reverseString(str) {
   let result = "";
   for (let i = str.length - 1; i >= 0; i--) {
-    result = result + str[i];
+    result += str[i];
   }
   return result;
 }
 
-// 2. Compter les caractères
 function countCharacters(str) {
   return str.length;
 }
 
-// 3. Mettre les mots en majuscule
 function capitalizeWords(sentence) {
   let words = sentence.split(" ");
   for (let i = 0; i < words.length; i++) {
-    let word = words[i];
-    words[i] = word[0].toUpperCase() + word.slice(1);
+    words[i] = words[i][0].toUpperCase() + words[i].slice(1);
   }
   return words.join(" ");
 }
 
-// -------------------
 // Fonctions de tableau
-// -------------------
-
-// 4. Trouver le maximum
 function findMax(arr) {
   let max = arr[0];
   for (let i = 1; i < arr.length; i++) {
-    if (arr[i] > max) {
-      max = arr[i];
-    }
+    if (arr[i] > max) max = arr[i];
   }
   return max;
 }
 
-// 5. Trouver le minimum
 function findMin(arr) {
   let min = arr[0];
   for (let i = 1; i < arr.length; i++) {
-    if (arr[i] < min) {
-      min = arr[i];
-    }
+    if (arr[i] < min) min = arr[i];
   }
   return min;
 }
 
-// 6. Somme du tableau
 function sumArray(arr) {
-  let somme = 0;
+  let sum = 0;
   for (let i = 0; i < arr.length; i++) {
-    somme = somme + arr[i];
+    sum += arr[i];
   }
-  return somme;
+  return sum;
 }
 
-// 7. Filtrer le tableau (garde seulement les nombres > 10)
-function filterArray(arr) {
+function filterArray(arr, condition) {
   let result = [];
   for (let i = 0; i < arr.length; i++) {
-    if (arr[i] > 10) {
-      result.push(arr[i]);
-    }
+    if (condition(arr[i])) result.push(arr[i]);
   }
   return result;
 }
 
-// -------------------
 // Fonctions mathématiques
-// -------------------
-
-// 8. Factorielle
 function factorial(n) {
   let result = 1;
-  for (let i = 1; i <= n; i++) {
-    result = result * i;
-  }
+  for (let i = 1; i <= n; i++) result *= i;
   return result;
 }
 
-// 9. Vérification des nombres premiers
 function isPrime(n) {
   if (n <= 1) return false;
   for (let i = 2; i < n; i++) {
@@ -94,7 +67,6 @@ function isPrime(n) {
   return true;
 }
 
-// 10. Suite de Fibonacci
 function fibonacci(terms) {
   let sequence = [0, 1];
   for (let i = 2; i < terms; i++) {
@@ -103,19 +75,17 @@ function fibonacci(terms) {
   return sequence;
 }
 
-// -------------------
-// Tests
-// -------------------
-console.log("Inverser :", reverseString("Bonjour"));
-console.log("Compter :", countCharacters("Bonjour"));
-console.log("Majuscules :", capitalizeWords("bonjour tout le monde"));
+// Tests simples
+console.log("Inverser 'Bonjour':", reverseString("Bonjour"));
+console.log("Compter 'Bonjour':", countCharacters("Bonjour"));
+console.log("Majuscules 'bonjour tout le monde':", capitalizeWords("bonjour tout le monde"));
 
 let numbers = [5, 12, 3, 45, 7, 19];
-console.log("Max :", findMax(numbers));
-console.log("Min :", findMin(numbers));
-console.log("Somme :", sumArray(numbers));
-console.log("Filtré (>10) :", filterArray(numbers));
+console.log("Max:", findMax(numbers));
+console.log("Min:", findMin(numbers));
+console.log("Somme:", sumArray(numbers));
+console.log("Filtré (>10):", filterArray(numbers, n => n > 10));
 
-console.log("Factorielle (5) :", factorial(5));
-console.log("Est premier (7) :", isPrime(7));
-console.log("Fibonacci (10) :", fibonacci(10));
+console.log("Factorielle (5):", factorial(5));
+console.log("Est premier (7):", isPrime(7));
+console.log("Fibonacci (10 termes):", fibonacci(10));
